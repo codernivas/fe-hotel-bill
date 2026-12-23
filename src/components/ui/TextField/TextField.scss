@@ -1,0 +1,56 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  &__label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  &__label--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  &__input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    color: var(--color-text);
+    background: var(--color-field);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    &:hover:not(:disabled) {
+      border-color: var(--color-muted);
+    }
+    &:focus {
+      background: var(--color-surface);
+      border-color: var(--color-primary);
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    &:read-only {
+      color: var(--color-muted);
+    }
+  }
+  &__message {
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+  &.is-error &__input {
+    border-color: var(--color-danger);
+  }
+  &.is-error &__message {
+    color: var(--color-danger);
+  }
+  &.is-success &__input {
+    border-color: var(--color-success);
+  }
+  &.is-success &__message {
+    color: var(--color-success);
+  }
+}

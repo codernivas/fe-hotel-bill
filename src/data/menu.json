@@ -1,0 +1,7 @@
+[
+  { "menu_id": 1, "name": "Fried Rice", "description": "Wok-tossed rice with vegetables", "price": 249, "type": "Veg" },
+  { "menu_id": 2, "name": "Chilli Paneer", "description": "Paneer with peppers in chilli sauce", "price": 298, "type": "Veg" },
+  { "menu_id": 3, "name": "Hakka Noodles", "description": "Stir-fried noodles", "price": 219, "type": "Veg" },
+  { "menu_id": 4, "name": "Chicken Momos", "description": "Steamed dumplings, six pieces", "price": 199, "type": "Non-veg" },
+  { "menu_id": 5, "name": "Lime Soda", "description": "Fresh lime with soda", "price": 99, "type": "Other" }
+]

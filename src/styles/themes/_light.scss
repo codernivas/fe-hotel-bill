@@ -1,0 +1,50 @@
+:root,
+[data-theme="light"] {
+
+  //Input
+ --ey-color-input-background: #ffffff;
+  --ey-color-input-border: #d6d6dc;
+  --ey-color-input-placeholder: #85858e;
+
+  --ey-color-input-focus: #3867d6;
+  --ey-color-input-focus-shadow: rgba(56, 103, 214, 0.12);
+
+  --ey-color-input-disabled: #f1f1f3;
+  --ey-color-input-disabled-border: #dedee2;
+
+  --ey-color-input-readonly: #f7f7f8;
+
+  --ey-color-text-primary: #292929;
+  --ey-color-text-secondary: #777777;
+  --ey-color-text-disabled: #999999;
+
+  --ey-color-error: #d32f2f;
+  --ey-color-success: #218838;
+
+ --color-primary: #5137c8;
+  --color-primary-hover: #412ba8;
+  --color-primary-soft: #ece9fd;
+  --color-ink: #17172b;
+  --color-ink-soft: #2e2a4d;
+  --color-text: #1d1d2f;
+  --color-muted: #6b6d80;
+  --color-bg: #f4f5f9;
+  --color-surface: #ffffff;
+  --color-field: #f7f8fa;
+  --color-border: #e4e5ec;
+  --color-on-dark: #ffffff;
+  --color-danger: #b4233c;
+  --color-danger-soft: #fdecef;
+  --color-success: #17704a;
+  --color-success-soft: #e6f5ee;
+
+  --tint-purple: #e0cbf0;
+  --tint-pink: #ee8b9b;
+  --tint-yellow: #fddc72;
+  --tint-olive: #bac79a;
+  --tint-peach: #f8d0a2;
+  --tint-green: #bfeabf;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+}
