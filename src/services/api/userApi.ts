@@ -8,8 +8,10 @@ export interface User {
   alternate_mobile_no?: string;
   dob?: string;
   doj?: string;
+  dol?: string;
   address?: string;
   id_verification?: string;
+  id_proof?:string;
   role?: string;
   gender?: string;
   status?: string;

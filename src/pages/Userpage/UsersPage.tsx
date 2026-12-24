@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { currentUser, userApi, type User } from "../../services/api/userApi";
+import {  userApi, type User } from "../../services/api/userApi";
 import UserForm from "../../components/form/UserForm/UserForm";
 import { Select } from "../../components/ui/Select/Select";
 
@@ -18,8 +18,8 @@ const statuses = toOptions([
 ]);
 
 export default function UsersPage() {
-  const isAdmin = true;
-  // const isAdmin = currentUser()?.is_admin === true;
+  // const isAdmin = true;
+const isAdmin = localStorage.getItem("admin") === "true";
   const [users, setUsers] = useState<User[]>([]);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");

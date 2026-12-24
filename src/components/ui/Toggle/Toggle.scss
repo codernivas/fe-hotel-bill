@@ -1,0 +1,87 @@
+.toggle {
+  --t-on: var(--color-primary, #5137c8);
+  --t-off: var(--color-border, #c9cbd8);
+  --t-danger: var(--color-danger, #b4233c);
+  --h: 26px;
+  --w: 48px;
+  --pad: 3px;
+  --d: calc(var(--h) - var(--pad) * 2);
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  &--sm { --h: 20px; --w: 36px; --pad: 2px; }
+  &--lg { --h: 34px; --w: 64px; --pad: 4px; }
+  &--success { --t-on: var(--color-success, #16865a); }
+  &--danger { --t-on: var(--t-danger); }
+  &--start { flex-direction: row-reverse; }
+
+  &__track {
+    position: relative;
+    flex: none;
+    width: var(--w);
+    height: var(--h);
+    padding: 0;
+    border: 0;
+    border-radius: var(--h);
+    background: var(--t-off);
+    cursor: pointer;
+    transition: background 0.25s, box-shadow 0.2s;
+
+    &:focus-visible { outline: 2px solid var(--t-on); outline-offset: 3px; }
+    &:hover:not(:disabled) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--t-on) 16%, transparent); }
+    &[aria-checked="true"] { background: var(--t-on); }
+  }
+
+  &__thumb {
+    position: absolute;
+    top: var(--pad);
+    left: var(--pad);
+    display: grid;
+    place-items: center;
+    width: var(--d);
+    height: var(--d);
+    border-radius: var(--d);
+    background: #fff;
+    color: #6b6d80;
+    font-size: calc(var(--d) * 0.55);
+    line-height: 1;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+    transition: left 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.2s;
+  }
+
+  [aria-checked="true"] &__thumb { left: calc(var(--w) - var(--d) - var(--pad)); color: var(--t-on); }
+
+  // thumb stretches while pressed
+  &:not(.is-readonly):not(.is-loading) &__track:active:not(:disabled) {
+    .toggle__thumb { width: calc(var(--d) * 1.25); }
+    &[aria-checked="true"] .toggle__thumb { left: calc(var(--w) - var(--d) * 1.25 - var(--pad)); }
+  }
+
+  &__spinner {
+    width: 65%;
+    height: 65%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: toggle-spin 0.7s linear infinite;
+  }
+
+  &__text { display: flex; flex-direction: column; gap: 2px; min-height: var(--h); justify-content: center; }
+  &__label { font-weight: 600; cursor: pointer; }
+  &__desc { font-size: 12px; opacity: 0.65; }
+  &__error { font-size: 12px; color: var(--t-danger); }
+
+  &.is-disabled { opacity: 0.5; }
+  &.is-disabled &__track, &.is-disabled &__label { cursor: not-allowed; }
+  &.is-readonly &__track, &.is-readonly &__label { cursor: default; }
+  &.is-loading &__track, &.is-loading &__label { cursor: progress; }
+  &.has-error &__track { outline: 2px solid var(--t-danger); outline-offset: 2px; animation: toggle-shake 0.3s; }
+}
+
+@keyframes toggle-spin { to { transform: rotate(360deg); } }
+@keyframes toggle-shake { 25% { translate: -3px; } 75% { translate: 3px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle * { transition: none !important; animation: none !important; }
+}

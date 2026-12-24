@@ -5,14 +5,14 @@
   --s-soft: color-mix(in srgb, var(--s-primary) 11%, transparent);
   --s-state: var(--s-line);
 
-  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
   &.is-error { --s-state: var(--color-danger, #b4233c); }
   &.is-success { --s-state: var(--color-success, #17704a); }
   &__label { font-size: 13px; font-weight: 600; }
   &__anchor { position: relative; }
 
   &__trigger {
-    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 49px; padding: 6px 14px; cursor: pointer;
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 14px; cursor: pointer;
     font: inherit; font-weight: 500; text-align: left; color: inherit; background: var(--s-bg);
     border: 1.5px solid var(--s-state); border-radius: 12px; outline: 0; transition: border-color .2s, box-shadow .2s;
     &:hover:not(:disabled) { border-color: var(--s-primary); }

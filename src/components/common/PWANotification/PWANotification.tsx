@@ -42,7 +42,7 @@ useEffect(() => {
 
       const timer = window.setTimeout(() => {
         setShowRestored(false);
-      }, 9000);
+      }, 3000);
 
       return () => window.clearTimeout(timer);
     }

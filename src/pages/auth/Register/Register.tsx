@@ -104,8 +104,8 @@ const Register = () => {
           type="password"
           autoComplete="new-password"
           placeholder="Create your password"
-          minLength={6}
-          helper="At least 6 characters"
+          minLength={8}
+          helper="At least 8 characters"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required

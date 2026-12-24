@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { currentUser } from "../../services/api/userApi";
 import MenuForm from "../../components/form/MenuForm/MenuForm";
 import { menuTypes } from "../../components/form/MenuForm/menuTypes";
 import { Select } from "../../components/ui/Select/Select";
@@ -9,8 +8,10 @@ import { menuApi, type MenuItem } from "../../services/api/menuApi";
 const blank: MenuItem = { name: "", description: "", price: 0, type: "" };
 
 export default function MenuDetailsPage() {
-  const isAdmin = true; // set to true only while testing
-  // const isAdmin = currentUser()?.is_admin === true; // set to true only while testing
+  // const isAdmin = true; // set to true only while testing
+const isAdmin = localStorage.getItem("admin") === "true";
+
+console.log(isAdmin)
   const [items, setItems] = useState<MenuItem[]>([]);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("");

@@ -13,6 +13,8 @@ import MenuPage from "../pages/dashboard/MenuPage/MenuPage";
 import UsersPage from "../pages/Userpage/UsersPage";
 import ProfilePage from "../pages/Profilepage/ProfilePage";
 import MenuDetailsPage from "../pages/MenuDetails/MenuDetailsPage";
+import ForgotPassword from "../pages/auth/ForgotPassword/ForgotPassword";
+import ResetPassword from "../pages/auth/ResetPassword/ResetPassword";
 
 const AppRoutes = () => {
   return (
@@ -21,6 +23,8 @@ const AppRoutes = () => {
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
 
         <Route element={<ProtectedRoute />}>
@@ -29,8 +33,8 @@ const AppRoutes = () => {
             <Route path="/menupage" element={<MenuPage />} />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/profile" element={<ProfilePage />} />
-         
-         <Route path="/menu-details" element={<MenuDetailsPage />} />
+
+            <Route path="/menu-details" element={<MenuDetailsPage />} />
           </Route>
         </Route>
 

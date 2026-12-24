@@ -97,52 +97,7 @@
   max-height: calc(100dvh - 32px);
   overflow-y: auto; // scrolls on short screens
 }
-.user-form {
-  display: grid;
-  gap: 20px;
-  @media (min-width: 700px) {
-    grid-template-columns: 200px minmax(0, 1fr);
-    align-items: start;
-  }
-  &__photo {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    max-width: 200px;
-    aspect-ratio: 1;
-    margin: auto;
-    overflow: hidden;
-    border: 2px dashed var(--u-line);
-    border-radius: 14px;
-    cursor: pointer;
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    input {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-    }
-    &:focus-within {
-      border-color: var(--u-primary);
-    }
-  }
-  &__fields {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-  }
-  &__row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
-  }
-}
+
 .user-actions {
   display: flex;
   justify-content: flex-end;
@@ -186,5 +141,141 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+// In Users.scss: delete the old `.user-form { ... }` block and paste this in its place
+// (it must stay below the `.user-dialog` rules).
+.user-dialog:has(.user-form) {
+  padding: 0;
+  overflow: hidden;
+}
+.user-form {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+
+  &__header,
+  &__footer {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+  }
+  &__header {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--u-line);
+    h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+  }
+  &__x {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    &:hover {
+      background: var(--u-line);
+    }
+  }
+  &__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto; // only the body scrolls
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+    @media (min-width: 700px) {
+      grid-template-columns: 200px minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  &__footer {
+    flex-wrap: wrap;
+    border-top: 1px solid var(--u-line);
+    .user-actions {
+      margin-left: auto;
+    }
+  }
+  &__photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 2px dashed var(--u-line);
+    border-radius: 14px;
+    cursor: pointer;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    &:focus-within {
+      border-color: var(--u-primary);
+    }
+  }
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+}
+
+.user-form.user-form--page {
+  max-height: none;
+
+  .user-form__body {
+    overflow: visible; // the page scrolls, not the form
+    padding-inline: 0;
+  }
+  .user-form__footer {
+    padding-inline: 0;
+  }
+}
+
+.user-dialog:has(.user-form) {
+  width: min(980px, calc(100% - 24px));
+}
+.user-form {
+  &__fields { container-type: inline-size; }
+  &__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    &--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &--name { grid-template-columns: minmax(0, 1fr) auto; }
+    &--four { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+  }
+  &__toggle {
+    align-self: end;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+  }
+  @container (max-width: 560px) {
+    &__row,
+    &__row--two,
+    &__row--name,
+    &__row--four { grid-template-columns: minmax(0, 1fr); }
   }
 }
