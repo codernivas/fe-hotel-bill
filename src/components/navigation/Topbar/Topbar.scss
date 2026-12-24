@@ -87,12 +87,18 @@
   &__user {
     position: relative;
   }
-  &__avatar {
+   &__avatar {
     padding: 0;
     border: 0;
     border-radius: 50%;
     cursor: pointer;
     background: var(--n-primary);
+
+    &:has(img) {
+      background: transparent;
+      border: 2px solid var(--n-primary);
+    }
+
     &:hover,
     &[aria-expanded="true"] {
       box-shadow: 0 0 0 4px

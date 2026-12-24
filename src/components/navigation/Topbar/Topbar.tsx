@@ -17,14 +17,17 @@ const AUTH_KEYS = [
   "user_mobile_no",
 ];
 
-function readUser(): { user_name?: string; user_email?: string } {
+function readUser(): {
+  user_name?: string;
+  user_email?: string;
+  user_img?: string | null;
+} {
   try {
     return JSON.parse(localStorage.getItem("user") || "{}") ?? {};
   } catch {
     return {};
   }
 }
-
 const initials = (text: string) =>
   text
     .trim()
@@ -42,6 +45,9 @@ export default function Topbar({ hotelName, logoSrc, avatarSrc }: Props) {
   const avatarRef = useRef<HTMLButtonElement>(null);
   const user = readUser();
   const name = user.user_name || "User";
+  const [failedSrc, setFailedSrc] = useState("");
+  const photo = avatarSrc || user.user_img || "";
+  const showPhoto = photo !== "" && photo !== failedSrc;
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -102,7 +108,12 @@ export default function Topbar({ hotelName, logoSrc, avatarSrc }: Props) {
           aria-label={`Account menu for ${name}`}
           onClick={() => setOpen(!open)}
         >
-          {avatarSrc ? <img src={avatarSrc} alt="" /> : initials(name)}
+          {/* {avatarSrc ? <img src={avatarSrc} alt="" /> : initials(name)} */}
+          {showPhoto ? (
+            <img src={photo} alt="" onError={() => setFailedSrc(photo)} />
+          ) : (
+            initials(name)
+          )}
         </button>
         {open && (
           <div className="topbar__menu">
