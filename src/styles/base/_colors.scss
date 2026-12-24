@@ -1,21 +1,20 @@
 :root,
 [data-theme="light"] {
-  --primary-violet: #513bc7;
-  --selected-surface: #eeecff;
-  --selected-text: #4632a8;
-  --cancel: #9c3348;
-  --dark-accent: #c1b2ff;
-  --dark-badge-text: #d2c6ff;
-  --workspace: #f5f6fa;
-  --card-surface: #ffffff;
-  --control-border: #e4e7f0;
-  --input-surface: #f8f8fb;
-  --table-tint: #f4f2fa;
-  --shortcut-tint: #f3f1f8;
-  --primary-text: #171a29;
-  --secondary-text: #50586d;
-  --dark-panel: #151822;
-  --dark-badge: #2b254a;
-  --text-on-dark: #f2f4ff;
-  --muted-on-dark: #b7bfd3;
+
+  --page-bg:#f5f5f7;
+
+  --bg-generic:#ffffff;
+  --text-default:#1f1f29;
+  --text-subTle:#63636e;
+  --text-generic:#ffffff;
+
+  //Button
+  --btn-primary:#2563eb;
+  --color-surface:#eeeef2;
+
+//Toast message
+--ey-color-divider-border:#d9d9e0;
+--ey-color-info:#2563eb;
+--ey-color-offline:#dc2626;
+--ey-color-online:#16a34a;
 }

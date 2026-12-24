@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast messages</title>
+<style>
+/* Sample theme values: replace with your app's variables */
+:root {
+  --ey-color-divider-border: #d9d9e0;
+  --bg-generic: #ffffff;
+  --text-default: #1f1f29;
+  --text-subTle: #63636e;
+  --btn-primary: #2563eb;
+  --text-generic: #ffffff;
+  --color-surface: #eeeef2;
+  --color-text: #1f1f29;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #f5f5f7; font-family: system-ui, sans-serif; }
+
+.toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, calc(100% - 32px));
+}
+.toast {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ey-color-divider-border);
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  background: var(--bg-generic);
+  color: var(--text-default);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 12%);
+}
+.toast--offline { border-left-color: #dc2626; }
+.toast--online { border-left-color: #16a34a; }
+.toast--info { border-left-color: #2563eb; }
+.toast__body { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toast__text { display: flex; flex-direction: column; gap: 4px; }
+.toast__title { font-size: 15px; }
+.toast__message { font-size: 13px; color: var(--text-subTle); }
+.toast__actions { display: flex; gap: 8px; }
+.toast__button,
+.toast__close { min-height: 40px; border: none; border-radius: 6px; cursor: pointer; }
+.toast__button:disabled,
+.toast__close:disabled { opacity: 0.6; cursor: not-allowed; }
+.toast__button { padding: 8px 14px; }
+.toast__button--primary { background: var(--btn-primary); color: var(--text-generic); }
+.toast__button--secondary { background: var(--color-surface); color: var(--color-text); }
+.toast__close { min-width: 40px; background: transparent; color: inherit; font-size: 20px; }
+
+@media (max-width: 600px) {
+  .toast-container { top: auto; bottom: 16px; }
+}
+@media (max-width: 360px) {
+  .toast__actions { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast-container" aria-live="polite">
+  <div class="toast toast--offline">
+    <div class="toast__body">
+      <div class="toast__text">
+        <strong class="toast__title">You're offline</strong>
+        <span class="toast__message">Some features may be unavailable.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast toast--online">
+    <div class="toast__body">
+      <div class="toast__text">
+        <strong class="toast__title">You're back online!</strong>
+        <span class="toast__message">Internet connection restored.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast toast--info">
+    <div class="toast__body">
+      <div class="toast__text">
+        <span class="toast__message">Application is ready to work offline.</span>
+      </div>
+      <button type="button" class="toast__close" data-dismiss aria-label="Dismiss notification">×</button>
+    </div>
+  </div>
+
+  <div class="toast toast--info">
+    <div class="toast__body">
+      <div class="toast__text">
+        <strong class="toast__title">New version available!</strong>
+        <span class="toast__message">Update the application to get the latest features.</span>
+      </div>
+    </div>
+    <div class="toast__actions">
+      <button type="button" class="toast__button toast__button--primary">Update Now</button>
+      <button type="button" class="toast__button toast__button--secondary" data-dismiss>Later</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-dismiss]').forEach((button) => {
+    button.addEventListener('click', () => button.closest('.toast').remove());
+  });
+</script>
+</body>
+</html>

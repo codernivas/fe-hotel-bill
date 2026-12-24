@@ -1,0 +1,28 @@
+.ey-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  gap: 4px;
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: var(--btn-primary);
+    color: var(--text-generic);
+  }
+
+  &--secondary {
+    background: var(--color-surface);
+    color: var(--text-subTle);
+  }
+  &--nobg {
+    background: transparent;
+    color: inherit;
+  }
+}

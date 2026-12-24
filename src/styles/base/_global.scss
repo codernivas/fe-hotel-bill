@@ -1,26 +1,21 @@
-@use "../themes/light";
-* {
-  box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--page-bg);
+  color: var(--text-default);
   font:
-    14px/1.4 Inter,
+    14px/1.4 'Poppins',
     system-ui,
     sans-serif;
 }
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
+
 button,
-input {
-  font: inherit;
+input,
+select,
+textarea {
+  font-family: inherit;
 }
+
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

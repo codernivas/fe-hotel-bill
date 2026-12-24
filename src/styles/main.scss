@@ -1,10 +1,9 @@
-// Themes
-@use "./themes/light";
-@use "./themes/dark";
+@import "./base/colors";
+@import "./base/global";
+@import "./base/reset";
 
-// Base
-@use "./base/reset";
-@use "./base/global";
-@use "./base/responsive";
-@use "./base/comman";
-@use "./base/colors";
+@import "./ToastMessage.scss";
+@import "./Button.scss";
+@import "./standalone.scss";
+@import "Modal.scss";
+
