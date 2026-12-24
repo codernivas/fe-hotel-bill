@@ -1,0 +1,33 @@
+// shared layout helpers: mixins only, so nothing is emitted until included
+@mixin flex($gap: 12px, $align: null, $direction: null) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align;
+  gap: $gap;
+}
+
+@mixin grid($columns: null, $gap: 12px) {
+  display: grid;
+  grid-template-columns: $columns;
+  gap: $gap;
+}
+
+@mixin center {
+  display: grid;
+  place-items: center;
+}
+
+@mixin panel($radius: 10px) {
+  border: 1px solid var(--u-line);
+  border-radius: $radius;
+  background: var(--u-bg);
+}
+
+// hidden on screen, still read by screen readers
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -182,6 +182,7 @@ export default function UserForm({
             <TextField
               label="Mobile"
               required
+              disabled={selfEdit}
               {...phone}
               {...bind("user_mobile_no")}
             />
