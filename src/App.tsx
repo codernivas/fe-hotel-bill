@@ -1,18 +1,11 @@
-import PWAInstall from "./PWA/PWAInstall";
 import PWANotification from "./PWA/PWANotification";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
   return (
     <>
-          <PWANotification />
-                    <PWAInstall />
-
-sas
-      {/* <ToastMessage
-        variant="online"
-        title="You're back online!"
-        message="Internet connection restored."
-      /> */}
+      <PWANotification />
+      <AppRoutes />
     </>
   );
 }

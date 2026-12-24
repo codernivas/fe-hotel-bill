@@ -4,3 +4,104 @@
   gap: 12px;
 }
 
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: var(--color-surface);
+
+  &__container {
+    width: 100%;
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-layout {
+    padding: 16px;
+  }
+}
+
+.main-layout {
+  min-height: 100vh;
+
+  &__wrapper {
+    min-height: 100vh;
+    // margin-left: 250px;
+  }
+
+  &__install {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 24px;
+  }
+
+  &__content {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main-layout__wrapper {
+    margin-left: 0;
+    // margin-left: 76px;
+  }
+}
+
+@media (max-width: 767px) {
+  .main-layout__wrapper {
+    margin-left: 0;
+  }
+
+  .main-layout__content {
+    padding: 16px 12px 88px;
+  }
+}
+
+.auth {
+  &__panel {
+    padding: 32px 22px;
+    min-width: 0;
+    h1 {
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+  }
+  &__subtitle {
+    color: var(--text-subTle);
+    margin-top: 6px !important;
+  }
+  &__footer {
+    text-align: center;
+    color: var(--text-subTle);
+    margin-top: 20px !important;
+    a {
+      color: var(--btn-primary);
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+  }
+
+  
+  @container (min-width: 760px) {
+    &__card {
+      grid-template-columns: 1fr 1.05fr;
+      min-height: 600px;
+    }
+    &__stage {
+      display: flex;
+    }
+    &__panel {
+      align-self: center;
+      padding: 48px;
+    }
+  }
+}

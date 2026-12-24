@@ -1,0 +1,19 @@
+.ey-alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 4px solid currentColor;
+  font-size: 14px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+
+  &--error {
+    color: var(--ey-color-error);
+  }
+
+  &--success {
+    color: var(--ey-color-success);
+  }
+
+  &--info {
+    color: var(--ey-color-info);
+  }
+}

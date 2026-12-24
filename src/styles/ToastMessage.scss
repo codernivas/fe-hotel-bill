@@ -25,8 +25,8 @@
   color: var(--text-default);
   box-shadow: 0 4px 20px rgb(0 0 0 / 12%);
 
-  &--offline { border-left-color: var(--ey-color-offline); }
-  &--online { border-left-color: var(--ey-color-online); }
+  &--offline { border-left-color: var(--ey-color-error); }
+  &--online { border-left-color: var(--ey-color-success); }
   &--info { border-left-color: var(--ey-color-info); }
 
   &__body {
