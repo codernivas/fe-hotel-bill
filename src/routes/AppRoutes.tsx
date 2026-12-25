@@ -5,6 +5,8 @@ import AuthLayout from "../layout/AuthLayout";
 import Register from "../pages/Auth/Register";
 import ForgotPassword from "../pages/Auth/ForgotPassword";
 import ResetPassword from "../pages/Auth/ResetPassword";
+import ProtectedRoute from "./ProtectedRoute";
+import Dashboard from "../pages/Dashboard/Dashboard";
 
 const AppRoutes = () => {
   return (
@@ -16,6 +18,10 @@ const AppRoutes = () => {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Dashboard isAdmin={true} />} />
+        </Route>
+
         <Route path="/" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>

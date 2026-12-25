@@ -1,0 +1,194 @@
+// mobile first: tablet, laptop, desktop
+@mixin from($width) { @media (min-width: $width) { @content; } }
+
+.ey-dash {
+  min-height: 100vh;
+  padding: 16px;
+
+  h1, h2 { line-height: 1.2; }
+  ul { list-style: none; }
+
+  button:focus-visible { outline: 2px solid var(--btn-primary); outline-offset: 2px; }
+  &__tabs { display: flex; gap: 4px; text-transform: capitalize; }
+  &__head { margin-bottom: 16px; h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); } }
+
+  &__grid {
+    display: grid;
+    gap: 12px;
+    max-width: 1440px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "today" "orders" "average" "types" "rail" "chart" "tables" "dishes" "users" "menu";
+
+    @include from(600px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "today today" "orders average" "types types" "rail rail" "chart chart" "tables dishes" "users menu";
+    }
+    @include from(1024px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas: "today orders average" "types types types" "rail rail rail" "chart chart tables" "chart chart dishes" "users menu menu";
+    }
+    @include from(1440px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas: "today orders average tables" "types types types tables" "rail rail rail rail" "chart chart dishes users" "chart chart dishes menu";
+    }
+  }
+}
+
+.ey-dash-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  background: var(--bg-generic);
+  border: 1px solid var(--ey-color-divider-border);
+  border-radius: 14px;
+
+  @each $area in today, orders, average, types, rail, chart, tables, dishes, users, menu {
+    &--#{$area} { grid-area: #{$area}; }
+  }
+
+  h2 { display: flex; align-items: center; gap: 6px; font-size: 1.05rem; }
+  strong { font-size: 2.2rem; }
+  &--today { background: var(--btn-primary); color: var(--text-generic); }
+  &--rail { background: var(--color-ink-bule); color: var(--text-generic); }
+  &__locked { padding: 16px 0; opacity: 0.75; }
+}
+
+.ey-dash-card__lock { width: 16px; height: 16px; fill: currentColor; }
+
+// signature element: order slips hanging on a kitchen rail
+.ey-rail {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  border-top: 4px solid var(--color-muted);
+
+  li {
+    display: flex;
+    flex: 1 0 200px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 12px 22px;
+    background: var(--bg-generic);
+    color: var(--text-default);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 90% 92%, 80% 100%, 70% 92%, 60% 100%, 50% 92%, 40% 100%, 30% 92%, 20% 100%, 10% 92%, 0 100%);
+  }
+  .is-late small { color: var(--ey-color-error); font-weight: 600; }
+}
+
+.ey-chart {
+  display: flex;
+  flex: none;
+  gap: clamp(3px, 1vw, 8px);
+  width: 100%;
+  height: 170px;
+  overflow-x: auto;
+  padding-top: 28px;
+
+  &__col {
+    position: relative;
+    display: flex;
+    flex: 1 0 24px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-default);
+    font-size: 0.75rem !important;
+    text-align: center;
+  }
+  &__track {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    width: 100%;
+    justify-content: center;
+    i { width: 60%; max-width: 48px; background: var(--btn-primary); border-radius: 6px 6px 0 0; transition: height 0.3s; }
+  }
+  &__col:hover i, &__col:focus-visible i { background: var(--ey-color-error); }
+  &__col:hover::after, &__col:focus::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  // keep edge tooltips inside the scroll area
+  &__col:first-child::after { left: 0 !important; transform: none !important; }
+  &__col:last-child::after { left: auto !important; right: 0; transform: none !important; }
+}
+
+.ey-floor {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  span { display: grid; place-items: center; aspect-ratio: 1; border: 2px dashed var(--btn-primary); border-radius: 50%; }
+  .is-busy { background: var(--btn-primary); border-style: solid; color: var(--text-generic); }
+}
+
+.ey-dishes {
+  width: 100%;
+  li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--ey-color-divider-border); }
+}
+
+@media (prefers-reduced-motion: reduce) { .ey-chart__track i { transition: none !important; } }
+
+// Dashboard colours come from base/_colors.scss
+.ey-dash {
+  background: var(--dash-page-bg);
+  color: var(--dash-plum);
+
+  .ey-dash-card { border: 0; color: var(--dash-plum); }
+  .ey-dash-card--today { background: var(--dash-mango); }
+  .ey-dash-card--orders { background: var(--dash-mint); }
+  .ey-dash-card--average { background: var(--dash-lilac); }
+  .ey-dash-card--rail { background: var(--dash-plum); color: var(--text-generic); }
+  .ey-dash-card--chart { background: var(--text-generic); border-top: 6px solid var(--dash-berry); }
+  .ey-dash-card--tables { background: var(--dash-teal); color: var(--text-generic); }
+  .ey-dash-card--dishes { background: var(--dash-peach); }
+  .ey-dash-card--users { background: var(--dash-berry); color: var(--text-generic); }
+  .ey-dash-card--menu { background: var(--dash-lilac); }
+
+  .ey-rail { border-top-color: var(--dash-mango); li { color: var(--dash-plum); } }
+  .ey-chart__col { color: var(--dash-plum); }
+  .ey-chart__track i { background: linear-gradient(to top, var(--dash-berry), var(--dash-mango)); }
+  .ey-chart__col:hover i, .ey-chart__col:focus-visible i { background: var(--dash-teal); }
+  .ey-floor span { border-color: var(--text-generic); }
+  .ey-floor .is-busy { background: var(--dash-mango); border-color: var(--dash-mango); color: var(--dash-plum); }
+  .ey-dishes li { border-bottom-color: var(--dash-divider); }
+  .ey-button--primary { background: var(--dash-plum); color: var(--text-generic); }
+  .ey-button--secondary { background: var(--dash-lilac); color: var(--dash-plum); }
+  .ey-dash-card--users .ey-button { background: var(--text-generic); color: var(--dash-berry); }
+  button:focus-visible { outline-color: var(--dash-teal); }
+  .ey-dash-card--users button:focus-visible { outline-color: var(--dash-mango); }
+}
+
+// Order types: one colour each, on the totals and the kitchen slips
+.ey-dash {
+  .ey-dash-card--types { background: var(--bg-generic); }
+  .ey-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    li { display: flex; gap: 8px; padding: 6px 14px; border-radius: 999px; }
+    .is-dine-in { background: var(--dash-mint); }
+    .is-online { background: var(--dash-lilac); }
+    .is-takeaway { background: var(--dash-peach); }
+  }
+  .ey-dash__tabs { flex-wrap: wrap; }
+  .ey-dash-card--rail .ey-button--primary { background: var(--dash-mango); color: var(--dash-plum); }
+  .ey-rail {
+    li { border-top: 6px solid var(--dash-teal); }
+    li.is-online { border-top-color: var(--dash-berry); }
+    li.is-takeaway { border-top-color: var(--dash-mango); }
+    em { font-style: normal; font-size: 0.75rem; font-weight: 600; }
+  }
+}
