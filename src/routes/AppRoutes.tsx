@@ -7,8 +7,11 @@ import ForgotPassword from "../pages/Auth/ForgotPassword";
 import ResetPassword from "../pages/Auth/ResetPassword";
 import ProtectedRoute from "./ProtectedRoute";
 import Dashboard from "../pages/Dashboard/Dashboard";
+import MainLayout from "../layout/MainLayout";
 
 const AppRoutes = () => {
+
+const isAdmin = localStorage.getItem("admin") === "true";
   return (
     <BrowserRouter>
       <Routes>
@@ -19,7 +22,9 @@ const AppRoutes = () => {
           <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
         <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard isAdmin={true} />} />
+          <Route element={<MainLayout />}>
+            <Route path="/dashboard" element={<Dashboard isAdmin={isAdmin} />} />
+          </Route>
         </Route>
 
         <Route path="/" element={<Navigate to="/login" replace />} />
