@@ -42,7 +42,9 @@
     // padding: 24px;
   }
 }
-
+.main-layout__install:empty {
+  display: none;
+}
 @media (min-width: 768px) and (max-width: 1023px) {
   .main-layout__wrapper {
     margin-left: 0;
@@ -90,7 +92,6 @@
     }
   }
 
-  
   @container (min-width: 760px) {
     &__card {
       grid-template-columns: 1fr 1.05fr;

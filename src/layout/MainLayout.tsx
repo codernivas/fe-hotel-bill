@@ -4,15 +4,14 @@ import { Outlet } from "react-router-dom";
 // import PWAInstall from '../../components/common/PWAInstall/PWAInstall';
 
 import PWAInstall from "../PWA/PWAInstall";
+import Topbar from "../components/TopBar/Topbar";
 
 const MainLayout = () => {
   return (
     <div className="main-layout">
-      {/* <Topbar hotelName={"JN"} /> */}
+      <Topbar hotelName={"JN"} />
       <div className="main-layout__wrapper">
-        <div className="main-layout__install">
-          <PWAInstall />
-        </div>
+        <PWAInstall />
 
         <main className="main-layout__content">
           <Outlet />
